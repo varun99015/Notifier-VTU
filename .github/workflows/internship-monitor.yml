@@ -1,0 +1,118 @@
+name: VTU Internship Monitor
+
+on:
+  schedule:
+    # Scheduled runs on GitHub Actions are best-effort and may be delayed.
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vtu-internship-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Check VTU InternYet for Free Remote Internships
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: playwright install --with-deps chromium
+
+      - name: Prepare bot-data state branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin bot-data >/dev/null 2>&1; then
+            echo "Fetching existing bot-data branch..."
+            git fetch --depth=1 origin bot-data:refs/remotes/origin/bot-data
+            git worktree add -B bot-data .bot-data refs/remotes/origin/bot-data
+          else
+            echo "Initializing orphan bot-data branch..."
+            EMPTY_TREE=$(git hash-object -t tree /dev/null)
+            INIT_COMMIT=$(git commit-tree "$EMPTY_TREE" -m "chore(bot-data): initialize state branch")
+            git branch bot-data "$INIT_COMMIT"
+            git worktree add .bot-data bot-data
+          fi
+
+      - name: Run VTU Internship Alert Bot
+        id: run_monitor
+        continue-on-error: true
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
+          STATE_FILE_PATH: .bot-data/internships.json
+          LOG_LEVEL: INFO
+        run: python main.py
+
+      - name: Commit and push updated state to bot-data
+        if: always()
+        run: |
+          # Remove backup file from git tracking if created locally
+          rm -f .bot-data/internships.json.bak
+
+          if [ -z "$(git -C .bot-data status --porcelain)" ]; then
+            echo "No changes to internship state; skipping commit."
+            exit 0
+          fi
+
+          git -C .bot-data add internships.json
+          if git -C .bot-data diff --cached --quiet; then
+            echo "No staged changes in internships.json; skipping commit."
+            exit 0
+          fi
+
+          git -C .bot-data commit -m "chore(bot-data): update internship state [skip ci]"
+
+          for attempt in 1 2 3; do
+            if git -C .bot-data push origin bot-data; then
+              echo "Successfully pushed state to bot-data."
+              exit 0
+            fi
+
+            echo "Push attempt $attempt failed; merging concurrent bot-data changes..."
+            git -C .bot-data fetch --depth=1 origin bot-data
+            git -C .bot-data show origin/bot-data:internships.json > /tmp/remote_internships.json
+            python main.py --merge-state /tmp/remote_internships.json .bot-data/internships.json .bot-data/internships.json
+            rm -f .bot-data/internships.json.bak /tmp/remote_internships.json
+            git -C .bot-data reset --soft origin/bot-data
+            git -C .bot-data add internships.json
+            if git -C .bot-data diff --cached --quiet; then
+              echo "State matches remote after merge; nothing to push."
+              exit 0
+            fi
+            git -C .bot-data commit -m "chore(bot-data): merge concurrent internship state [skip ci]"
+          done
+
+          echo "Failed to push bot-data after 3 attempts."
+          exit 1
+
+      - name: Cleanup worktree
+        if: always()
+        run: git worktree remove --force .bot-data || true
+
+      - name: Verify monitor step outcome
+        if: steps.run_monitor.outcome == 'failure'
+        run: |
+          echo "Monitoring script exited with an error. Check logs above."
+          exit 1

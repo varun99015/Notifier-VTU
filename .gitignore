@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & local secrets
+.env
+.env.local
+
+# Local runtime state & temporary worktrees
+data/
+.bot-data/
+*.bak
+*.tmp
+logs/
+
+# Playwright / IDE
+.vscode/
+.idea/
+playwright-report/
+test-results/
