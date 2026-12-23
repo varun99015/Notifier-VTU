@@ -9,6 +9,7 @@ from pathlib import Path
 
 from src.config import Settings, configure_logging
 from src.monitor import InternshipMonitor
+from src.notifier import EmailNotifier, NotificationError
 from src.storage import StateStorage, merge_states
 
 logger = logging.getLogger(__name__)
@@ -25,6 +26,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         metavar=("REMOTE_JSON", "LOCAL_JSON", "OUTPUT_JSON"),
         help="Safely merge two state JSON files (used during concurrent bot-data branch pushes).",
     )
+    parser.add_argument(
+        "--test-email",
+        nargs="?",
+        const="hi",
+        default=None,
+        metavar="MESSAGE",
+        help="Send a test email using configured SMTP secrets and exit.",
+    )
     return parser.parse_args(argv)
 
 
@@ -33,6 +42,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     settings = Settings.from_env()
     configure_logging(settings.log_level)
+
+    if args.test_email is not None:
+        try:
+            EmailNotifier(settings).send_test_email(args.test_email)
+        except NotificationError as exc:
+            logger.error("Test email failed: %s", exc)
+            return 1
+        return 0
 
     if args.merge_state:
         remote_path, local_path, output_path = (Path(p) for p in args.merge_state)

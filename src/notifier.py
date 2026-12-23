@@ -140,8 +140,29 @@ class EmailNotifier:
             logger.debug("No internships to notify; skipping email send.")
             return
 
-        self._validate_config()
         message = self._build_message(internships)
+        self._deliver_with_retries(message, context_label=f"{len(internships)} internship(s)")
+
+    def send_test_email(self, body_text: str = "hi") -> None:
+        """Send a plain/HTML verification email using the configured SMTP credentials."""
+        clean_body = (body_text or "hi").strip() or "hi"
+        msg = MIMEMultipart("alternative")
+        msg["Subject"] = "VTU Internship Alert Bot - Test Email"
+        msg["From"] = self.settings.email_user
+        msg["To"] = ", ".join(self.settings.receivers)
+        msg.attach(MIMEText(clean_body, "plain", "utf-8"))
+        msg.attach(
+            MIMEText(
+                f"<html><body><p>{html.escape(clean_body)}</p></body></html>",
+                "html",
+                "utf-8",
+            )
+        )
+        self._deliver_with_retries(msg, context_label="test email")
+
+    def _deliver_with_retries(self, message: MIMEMultipart, context_label: str) -> None:
+        """Validate SMTP config and send a MIME message with exponential backoff."""
+        self._validate_config()
 
         max_attempts = max(1, self.settings.email_max_retries)
         last_error: Exception | None = None
@@ -149,8 +170,8 @@ class EmailNotifier:
         for attempt in range(1, max_attempts + 1):
             try:
                 logger.info(
-                    "Sending email alert for %d internship(s) (attempt %d/%d) to %s",
-                    len(internships),
+                    "Sending email alert for %s (attempt %d/%d) to %s",
+                    context_label,
                     attempt,
                     max_attempts,
                     ", ".join(mask_email(r) for r in self.settings.receivers),

@@ -230,3 +230,22 @@ def test_notifier_missing_credentials_raises_config_error(tmp_path: Path):
     notifier = EmailNotifier(settings)
     with pytest.raises(NotificationConfigError):
         notifier.send_internships_alert([_make_internship("1")])
+
+
+def test_notifier_send_test_email_delivers_message(tmp_path: Path):
+    settings = _make_settings(tmp_path)
+    notifier = EmailNotifier(settings)
+
+    smtp_instance = MagicMock()
+    smtp_instance.__enter__.return_value = smtp_instance
+
+    with patch("src.notifier.smtplib.SMTP_SSL", return_value=smtp_instance):
+        notifier.send_test_email("hi")
+
+    smtp_instance.login.assert_called_once_with(
+        settings.email_user, settings.email_app_password
+    )
+    smtp_instance.sendmail.assert_called_once()
+    raw_msg = smtp_instance.sendmail.call_args.args[2]
+    assert "Test Email" in raw_msg
+    assert "hi" in raw_msg
