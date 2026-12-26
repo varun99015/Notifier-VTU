@@ -1,0 +1,12 @@
+name = "vtu-internship-cron-trigger"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+GITHUB_OWNER = "varun99015"
+GITHUB_REPO = "Notifier-VTU"
+GITHUB_WORKFLOW = "internship-monitor.yml"
+GITHUB_REF = "main"

@@ -101,3 +101,34 @@ Notifier-VTU/
 3. Open **Actions → VTU Internship Monitor** and click **Run workflow** to trigger the initial baseline run manually.
    - The first run initializes the `bot-data` branch with all currently listed internships without emailing them.
    - Subsequent scheduled runs (`3-59/10 * * * *`, best-effort on GitHub Actions) notify you whenever new Free Remote internships appear.
+
+## Strict 10-Minute Execution (External Cron Trigger)
+
+GitHub Actions `schedule` triggers are best-effort and may run only every few hours during high scheduler load. To run strictly every 10 minutes, use either external trigger below to call `workflow_dispatch`:
+
+> **GitHub Minutes Note:** Running ~1 minute every 10 minutes uses ~4,320 Actions minutes/month. Free **private** repositories include 2,000 minutes/month (whereas **public** repositories have unlimited free Actions minutes, and repository secrets stay encrypted and private). If you keep the repository private, use a 25–30 minute interval or switch the repository to Public.
+
+### Option A: `cron-job.org` (No Code Deployment Needed)
+
+1. Create a fine-grained GitHub Personal Access Token (**GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens**) scoped only to this repository with **Actions: Read and write** permission.
+2. On [cron-job.org](https://cron-job.org), create a cron job with schedule `*/10 * * * *` (every 10 minutes):
+   - **URL:** `https://api.github.com/repos/varun99015/Notifier-VTU/actions/workflows/internship-monitor.yml/dispatches`
+   - **Request Method:** `POST`
+   - **Headers:**
+     - `Authorization`: `Bearer <YOUR_FINE_GRAINED_PAT>`
+     - `Accept`: `application/vnd.github+json`
+     - `X-GitHub-Api-Version`: `2022-11-28`
+     - `User-Agent`: `vtu-internship-cron`
+     - `Content-Type`: `application/json`
+   - **Body:** `{"ref":"main"}`
+
+### Option B: Cloudflare Worker (`cloudflare-worker/`)
+
+A ready-to-deploy Cloudflare Worker with `crons = ["*/10 * * * *"]` is included in `cloudflare-worker/`:
+
+```bash
+cd cloudflare-worker
+npx wrangler login
+npx wrangler secret put GITHUB_TOKEN   # paste fine-grained PAT (Actions: Read and write)
+npx wrangler deploy
+```
