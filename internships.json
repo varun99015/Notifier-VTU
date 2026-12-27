@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "initialized": true,
-  "last_updated": "2026-12-25T21:45:25.118344+00:00",
+  "last_updated": "2026-12-27T15:51:27.348989+00:00",
   "last_scan_status": "success",
   "seen_internships": {
     "21888": {
@@ -17,7 +17,9 @@
       "slug": "13425-full-stcak-web-development",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "21783": {
       "id": "21783",
@@ -77,7 +79,9 @@
       "slug": "13402-cyber-security-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "21557": {
       "id": "21557",
@@ -107,7 +111,9 @@
       "slug": "12717-ai-engineer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "20336": {
       "id": "20336",
@@ -122,7 +128,9 @@
       "slug": "6824-robotics-engineer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "19732": {
       "id": "19732",
@@ -152,7 +160,9 @@
       "slug": "12643-innovation-devops-engineer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "19107": {
       "id": "19107",
@@ -167,7 +177,9 @@
       "slug": "12141-igenuine-learning-+-stringstack-free-virtual-internship-program-for-ece-eee-and-mechanical-engineering-allied",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "19099": {
       "id": "19099",
@@ -182,7 +194,9 @@
       "slug": "12637-software-development-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "18735": {
       "id": "18735",
@@ -197,7 +211,9 @@
       "slug": "12007-stringstack-forward-deployed-ai-assisted-software-engineer-8th-sem-online-free-csr-irp",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "18282": {
       "id": "18282",
@@ -212,7 +228,9 @@
       "slug": "12429-product-designer-intern-enclosures-aesthetics",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "15513": {
       "id": "15513",
@@ -227,7 +245,9 @@
       "slug": "1442-intern-ui-ux",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "15501": {
       "id": "15501",
@@ -242,7 +262,9 @@
       "slug": "1442-intern-qa",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "15500": {
       "id": "15500",
@@ -257,7 +279,9 @@
       "slug": "1442-intern-python-ai",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "14473": {
       "id": "14473",
@@ -272,7 +296,9 @@
       "slug": "6760-ui-ux-design-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "14472": {
       "id": "14472",
@@ -287,7 +313,9 @@
       "slug": "6760-full-stack-development",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "3865": {
       "id": "3865",
@@ -302,7 +330,9 @@
       "slug": "984-ai-ml-engineering-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "21107": {
       "id": "21107",
@@ -317,7 +347,9 @@
       "slug": "3935-software-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "20720": {
       "id": "20720",
@@ -377,7 +409,9 @@
       "slug": "1411-web-development",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "19332": {
       "id": "19332",
@@ -407,7 +441,9 @@
       "slug": "1112-software-developer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "17163": {
       "id": "17163",
@@ -437,7 +473,9 @@
       "slug": "1411-java-full-stack-development",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "15406": {
       "id": "15406",
@@ -452,7 +490,9 @@
       "slug": "3935-full-stack-web-development",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "13232": {
       "id": "13232",
@@ -467,7 +507,9 @@
       "slug": "57-cloud-computing-aws-cloud-practitioner",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "13122": {
       "id": "13122",
@@ -482,7 +524,9 @@
       "slug": "1307-ai-software-development-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "12893": {
       "id": "12893",
@@ -497,7 +541,9 @@
       "slug": "9404-software-testing-qa-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "12784": {
       "id": "12784",
@@ -512,7 +558,9 @@
       "slug": "9402-jr-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "12597": {
       "id": "12597",
@@ -527,7 +575,9 @@
       "slug": "7747-campus-hr-coordinator",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "12544": {
       "id": "12544",
@@ -542,7 +592,9 @@
       "slug": "7204-cloud-infrastructure-engineer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "12099": {
       "id": "12099",
@@ -557,7 +609,9 @@
       "slug": "2953-ai-research-and-development-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "12085": {
       "id": "12085",
@@ -572,7 +626,9 @@
       "slug": "8824-software-developer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "11662": {
       "id": "11662",
@@ -587,7 +643,9 @@
       "slug": "6764-wordpress-development",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "11374": {
       "id": "11374",
@@ -602,7 +660,9 @@
       "slug": "8185-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "11122": {
       "id": "11122",
@@ -617,7 +677,9 @@
       "slug": "62-next-js-supabase-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "11046": {
       "id": "11046",
@@ -632,7 +694,9 @@
       "slug": "980-software-engineering-intern-full-stack",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "10472": {
       "id": "10472",
@@ -647,7 +711,9 @@
       "slug": "7445-human-resources",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "10373": {
       "id": "10373",
@@ -662,7 +728,9 @@
       "slug": "2738-ai-data-analytics-power-bi-design-saas-development-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "9481": {
       "id": "9481",
@@ -677,7 +745,9 @@
       "slug": "6397-use-ai-for-restaurant-review-analysis",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "8270": {
       "id": "8270",
@@ -692,7 +762,9 @@
       "slug": "673-software-development-general",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7701": {
       "id": "7701",
@@ -707,7 +779,9 @@
       "slug": "537-generative-ai-for-music-visual-media-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7374": {
       "id": "7374",
@@ -737,7 +811,9 @@
       "slug": "4927-integration-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7170": {
       "id": "7170",
@@ -752,7 +828,9 @@
       "slug": "4927-ai-ml-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7168": {
       "id": "7168",
@@ -767,7 +845,9 @@
       "slug": "4927-ai-agentic-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7167": {
       "id": "7167",
@@ -782,7 +862,9 @@
       "slug": "4927-cybersecurity-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7163": {
       "id": "7163",
@@ -797,7 +879,9 @@
       "slug": "4927-cloud-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7158": {
       "id": "7158",
@@ -812,7 +896,9 @@
       "slug": "4927-data-analyst-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7156": {
       "id": "7156",
@@ -827,7 +913,9 @@
       "slug": "4927-backend-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "7153": {
       "id": "7153",
@@ -842,7 +930,9 @@
       "slug": "4927-full-stack-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "6710": {
       "id": "6710",
@@ -857,7 +947,9 @@
       "slug": "4601-gtm-engineer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "6465": {
       "id": "6465",
@@ -872,7 +964,9 @@
       "slug": "4445-content-creation-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "6462": {
       "id": "6462",
@@ -887,7 +981,9 @@
       "slug": "4445-full-stack-development-intern-unpaid",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "5708": {
       "id": "5708",
@@ -902,7 +998,9 @@
       "slug": "3781-startup-and-enterpreneurship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "5531": {
       "id": "5531",
@@ -917,7 +1015,9 @@
       "slug": "3630-full-stack-web-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "5530": {
       "id": "5530",
@@ -947,7 +1047,9 @@
       "slug": "3618-ai-agent-development-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "5388": {
       "id": "5388",
@@ -962,7 +1064,9 @@
       "slug": "3493-software-development-intern-saas-platform-slatesme",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "5267": {
       "id": "5267",
@@ -977,7 +1081,9 @@
       "slug": "3221-web-development",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "5177": {
       "id": "5177",
@@ -992,7 +1098,9 @@
       "slug": "3086-software-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "5048": {
       "id": "5048",
@@ -1007,7 +1115,9 @@
       "slug": "3163-software-development-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "4980": {
       "id": "4980",
@@ -1022,7 +1132,9 @@
       "slug": "3111-iot-software-analyst",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "4914": {
       "id": "4914",
@@ -1037,7 +1149,9 @@
       "slug": "3066-ai-model-development-and-annotation-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "4822": {
       "id": "4822",
@@ -1052,7 +1166,9 @@
       "slug": "2966-web-development-cicd",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "4821": {
       "id": "4821",
@@ -1067,7 +1183,9 @@
       "slug": "2966-iot-engineer-intern-hardware-automation",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "4779": {
       "id": "4779",
@@ -1082,7 +1200,9 @@
       "slug": "124-deep-learning-with-edge-ai-devices",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "4750": {
       "id": "4750",
@@ -1097,7 +1217,9 @@
       "slug": "2815-web-development-intern-react-js-tailwind",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "4632": {
       "id": "4632",
@@ -1112,7 +1234,9 @@
       "slug": "2808-ai-engineer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "3860": {
       "id": "3860",
@@ -1127,7 +1251,9 @@
       "slug": "1133-web-designer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "3857": {
       "id": "3857",
@@ -1142,7 +1268,9 @@
       "slug": "1133-android-development",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "3854": {
       "id": "3854",
@@ -1157,7 +1285,9 @@
       "slug": "1133-ui-ux",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "3726": {
       "id": "3726",
@@ -1172,7 +1302,9 @@
       "slug": "1238-software-engineering-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3713": {
       "id": "3713",
@@ -1187,7 +1319,9 @@
       "slug": "1384-backend-developer-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3712": {
       "id": "3712",
@@ -1202,7 +1336,9 @@
       "slug": "1384-front-end-developer-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3679": {
       "id": "3679",
@@ -1217,7 +1353,9 @@
       "slug": "1384-ui-ux-designer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3588": {
       "id": "3588",
@@ -1232,7 +1370,9 @@
       "slug": "1409-business-development-executives-interns",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "3587": {
       "id": "3587",
@@ -1247,7 +1387,9 @@
       "slug": "167-ui-ux-designer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3583": {
       "id": "3583",
@@ -1262,7 +1404,9 @@
       "slug": "167-artificial-intelligence-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3409": {
       "id": "3409",
@@ -1277,7 +1421,9 @@
       "slug": "962-gen-ai",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3331": {
       "id": "3331",
@@ -1292,7 +1438,9 @@
       "slug": "1295-full-stack-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3286": {
       "id": "3286",
@@ -1307,7 +1455,9 @@
       "slug": "1296-drone-developeraiml-engineerweb-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "3258": {
       "id": "3258",
@@ -1322,7 +1472,9 @@
       "slug": "1278-full-stack-web-development-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "2993": {
       "id": "2993",
@@ -1337,7 +1489,9 @@
       "slug": "983-backend-developer-intern-python-flask-sql",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "2990": {
       "id": "2990",
@@ -1352,7 +1506,9 @@
       "slug": "983-ai-ml-intern-llms-ocr-computer-vision",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "2988": {
       "id": "2988",
@@ -1367,7 +1523,9 @@
       "slug": "983-devops-deployment-intern-ci-cd-cloud",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "2987": {
       "id": "2987",
@@ -1382,7 +1540,9 @@
       "slug": "983-flutter-web-developer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "2986": {
       "id": "2986",
@@ -1397,7 +1557,9 @@
       "slug": "983-flutter-developer-intern-android-ios",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "2879": {
       "id": "2879",
@@ -1412,7 +1574,9 @@
       "slug": "167-artificial-intelligence-machine-learning-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "2777": {
       "id": "2777",
@@ -1427,7 +1591,9 @@
       "slug": "1000-web-react-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "2581": {
       "id": "2581",
@@ -1442,7 +1608,9 @@
       "slug": "1002-odoo-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "2456": {
       "id": "2456",
@@ -1457,7 +1625,9 @@
       "slug": "1025-front-end-developer-for-openai-based-chatbot",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "2388": {
       "id": "2388",
@@ -1472,7 +1642,9 @@
       "slug": "1000-front-end-developer",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "2360": {
       "id": "2360",
@@ -1487,7 +1659,9 @@
       "slug": "990-full-stack-development-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "1911": {
       "id": "1911",
@@ -1517,7 +1691,9 @@
       "slug": "135-lean-and-vsm",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "1393": {
       "id": "1393",
@@ -1532,7 +1708,9 @@
       "slug": "593-telecom-security-and-protocol-fuzzing",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "1157": {
       "id": "1157",
@@ -1547,7 +1725,9 @@
       "slug": "379-ai-developer-intern",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "1118": {
       "id": "1118",
@@ -1592,7 +1772,9 @@
       "slug": "424-software-engineering-internship",
       "first_seen_at": "2026-12-23T05:34:05.936922+00:00",
       "notified_at": null,
-      "baseline": true
+      "baseline": true,
+      "is_under_scrutiny": true,
+      "is_application_enabled": true
     },
     "22216": {
       "id": "22216",
@@ -1607,7 +1789,9 @@
       "slug": "1388-trainee-engineer",
       "first_seen_at": "2026-12-25T16:50:42.367178+00:00",
       "notified_at": "2026-12-25T16:50:43.735192+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "22092": {
       "id": "22092",
@@ -1622,7 +1806,9 @@
       "slug": "994-agentic-ai-engineering-internship-with-python",
       "first_seen_at": "2026-12-25T16:50:42.367178+00:00",
       "notified_at": "2026-12-25T16:50:43.735192+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "22091": {
       "id": "22091",
@@ -1637,7 +1823,9 @@
       "slug": "994-python-full-stack-internship-with-generative-ai",
       "first_seen_at": "2026-12-25T16:50:42.367178+00:00",
       "notified_at": "2026-12-25T16:50:43.735192+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "22090": {
       "id": "22090",
@@ -1652,7 +1840,9 @@
       "slug": "994-java-full-stack-internship-with-generative-ai",
       "first_seen_at": "2026-12-25T16:50:42.367178+00:00",
       "notified_at": "2026-12-25T16:50:43.735192+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "21705": {
       "id": "21705",
@@ -1667,7 +1857,9 @@
       "slug": "12992-full-stack-web-development-internship",
       "first_seen_at": "2026-12-25T16:50:42.367178+00:00",
       "notified_at": "2026-12-25T16:50:43.735192+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "21317": {
       "id": "21317",
@@ -1727,7 +1919,9 @@
       "slug": "999-python-full-stack-development-with-basic-ai",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "19387": {
       "id": "19387",
@@ -1742,7 +1936,9 @@
       "slug": "999-ai-engineering-for-freshers",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "19386": {
       "id": "19386",
@@ -1757,7 +1953,9 @@
       "slug": "999-advanced-ui-ux-and-product-thinking-for-freshers",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "19384": {
       "id": "19384",
@@ -1772,7 +1970,9 @@
       "slug": "999-servicenow-for-freshers",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "18773": {
       "id": "18773",
@@ -1787,7 +1987,9 @@
       "slug": "450-ai-and-ml-using-python",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "18353": {
       "id": "18353",
@@ -1802,7 +2004,9 @@
       "slug": "11996-web-application-engineering",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "18181": {
       "id": "18181",
@@ -1817,7 +2021,9 @@
       "slug": "11996-mobile-application-development-+-ai-integration",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "18180": {
       "id": "18180",
@@ -1832,7 +2038,9 @@
       "slug": "11996-full-stack-development-+-ai-integration",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "14736": {
       "id": "14736",
@@ -1847,7 +2055,9 @@
       "slug": "790-web-development-intern",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     },
     "3131": {
       "id": "3131",
@@ -1862,7 +2072,9 @@
       "slug": "659-vlsi-design-fundamentals",
       "first_seen_at": "2026-12-25T21:45:23.601715+00:00",
       "notified_at": "2026-12-25T21:45:25.117361+00:00",
-      "baseline": false
+      "baseline": false,
+      "is_under_scrutiny": false,
+      "is_application_enabled": true
     }
   },
   "pending_notifications": []
