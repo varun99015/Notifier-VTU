@@ -249,3 +249,104 @@ def test_notifier_send_test_email_delivers_message(tmp_path: Path):
     raw_msg = smtp_instance.sendmail.call_args.args[2]
     assert "Test Email" in raw_msg
     assert "hi" in raw_msg
+
+
+def test_under_scrutiny_waits_then_notifies_when_opened(tmp_path: Path):
+    settings = _make_settings(tmp_path)
+    storage = StateStorage(settings.state_file_path)
+    scraper = MagicMock()
+    notifier = MagicMock()
+    monitor = InternshipMonitor(settings, scraper=scraper, storage=storage, notifier=notifier)
+
+    # Run 1: baseline
+    scraper.scrape.return_value = [_make_internship("1", "Baseline")]
+    monitor.run()
+
+    # Run 2: new listing arrives but is Under Scrutiny -> stored quietly, 0 emails
+    scrutiny_item = _make_internship("2", "Cloud AWS Intern")
+    scrutiny_item.is_under_scrutiny = True
+    scraper.scrape.return_value = [_make_internship("1", "Baseline"), scrutiny_item]
+    res2 = monitor.run()
+
+    assert res2.success is True
+    assert res2.new_count == 0
+    assert res2.notified_count == 0
+    notifier.send_internships_alert.assert_not_called()
+    assert storage.load().seen_internships["2"]["is_under_scrutiny"] is True
+
+    # Run 3: listing transitions from Under Scrutiny -> Apply Now -> alerts!
+    opened_item = _make_internship("2", "Cloud AWS Intern")
+    opened_item.is_under_scrutiny = False
+    scraper.scrape.return_value = [_make_internship("1", "Baseline"), opened_item]
+    res3 = monitor.run()
+
+    assert res3.success is True
+    assert res3.new_count == 1
+    assert res3.notified_count == 1
+    notifier.send_internships_alert.assert_called_once()
+    sent_item = notifier.send_internships_alert.call_args.args[0][0]
+    assert sent_item.id == "2"
+    assert "Was Under Scrutiny" in sent_item.alert_reason
+
+    text_body, html_body = build_email_bodies([sent_item])
+    assert "Was Under Scrutiny" in text_body
+    assert "Was Under Scrutiny" in html_body
+
+
+def test_legacy_records_backfill_scrutiny_without_false_alerts(tmp_path: Path):
+    settings = _make_settings(tmp_path)
+    storage = StateStorage(settings.state_file_path)
+
+    # Simulate legacy state saved before is_under_scrutiny existed.
+    legacy_state = storage.load()
+    legacy_state.initialized = True
+    legacy_state.last_scan_status = "success"
+    legacy_state.seen_internships["10"] = {
+        "id": "10",
+        "slug": "10-existing-open",
+        "url": "https://vtu.internyet.in/internships/10-existing-open",
+        "title": "Existing Open",
+        "company": "Acme",
+        "duration": "3 month",
+        "deadline": "2026-12-31",
+        "internship_type": "Free",
+        "work_mode": "Remote",
+    }
+    legacy_state.seen_internships["11"] = {
+        "id": "11",
+        "slug": "11-existing-scrutiny",
+        "url": "https://vtu.internyet.in/internships/11-existing-scrutiny",
+        "title": "Existing Scrutiny",
+        "company": "Beta",
+        "duration": "3 month",
+        "deadline": "2026-12-31",
+        "internship_type": "Free",
+        "work_mode": "Remote",
+    }
+    storage.save(legacy_state)
+
+    open_item = _make_internship("10", "Existing Open")
+    open_item.is_under_scrutiny = False
+    scrutiny_item = _make_internship("11", "Existing Scrutiny")
+    scrutiny_item.is_under_scrutiny = True
+
+    scraper = MagicMock()
+    scraper.scrape.return_value = [open_item, scrutiny_item]
+    notifier = MagicMock()
+    monitor = InternshipMonitor(settings, scraper=scraper, storage=storage, notifier=notifier)
+
+    # Backfill run: 0 alerts
+    res1 = monitor.run()
+    assert res1.success is True
+    assert res1.new_count == 0
+    notifier.send_internships_alert.assert_not_called()
+
+    # Next run: item 11 opens -> alerts only for item 11!
+    scrutiny_opened = _make_internship("11", "Existing Scrutiny")
+    scrutiny_opened.is_under_scrutiny = False
+    scraper.scrape.return_value = [open_item, scrutiny_opened]
+    res2 = monitor.run()
+    assert res2.success is True
+    assert res2.new_count == 1
+    assert res2.notified_count == 1
+    assert notifier.send_internships_alert.call_args.args[0][0].id == "11"

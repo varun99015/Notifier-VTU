@@ -93,18 +93,34 @@ class BotState:
 
         return seen_ids, seen_urls
 
+    def find_seen_record(
+        self, internship: Internship
+    ) -> tuple[str | None, dict[str, Any] | None]:
+        """Return (key, record) for a previously stored internship matching ID, slug, or URL."""
+        candidate_keys = [k for k in (internship.unique_key, internship.id, internship.slug) if k]
+        for cand in candidate_keys:
+            if cand in self.seen_internships and isinstance(self.seen_internships[cand], dict):
+                return cand, self.seen_internships[cand]
+
+        target_url = internship.canonical_url
+        for key, record in self.seen_internships.items():
+            if not isinstance(record, dict):
+                continue
+            rec_id = str(record.get("id", "")).strip()
+            rec_slug = str(record.get("slug", "")).strip()
+            if (internship.id and rec_id == internship.id) or (
+                internship.slug and rec_slug == internship.slug
+            ):
+                return key, record
+            if target_url and normalize_url(str(record.get("url", ""))) == target_url:
+                return key, record
+
+        return None, None
+
     def is_seen(self, internship: Internship) -> bool:
         """Return True if an internship matches any previously stored ID or URL."""
-        seen_ids, seen_urls = self.seen_lookup_sets()
-        if internship.unique_key in seen_ids:
-            return True
-        if internship.id and internship.id in seen_ids:
-            return True
-        if internship.slug and internship.slug in seen_ids:
-            return True
-        if internship.canonical_url and internship.canonical_url in seen_urls:
-            return True
-        return False
+        _, record = self.find_seen_record(internship)
+        return record is not None
 
     def record_internship(
         self,
@@ -113,11 +129,13 @@ class BotState:
         seen_at: str | None = None,
         notified_at: str | None = None,
         baseline: bool = False,
+        storage_key: str | None = None,
     ) -> str:
         """Insert or update an internship record in seen_internships."""
-        key = internship.unique_key
+        key = storage_key or internship.unique_key
         existing = self.seen_internships.get(key, {})
         payload = internship.to_dict()
+        payload.pop("alert_reason", None)
         payload["first_seen_at"] = existing.get("first_seen_at") or seen_at or utc_now_iso()
         payload["notified_at"] = notified_at if notified_at is not None else existing.get("notified_at")
         payload["baseline"] = bool(existing.get("baseline", baseline))
@@ -214,7 +232,15 @@ def merge_states(remote_state: BotState, local_state: BotState) -> BotState:
                 existing["notified_at"] = incoming_notified
 
             for field_name, value in rec_copy.items():
-                if field_name not in ("first_seen_at", "notified_at") and value and not existing.get(field_name):
+                if field_name in ("first_seen_at", "notified_at"):
+                    continue
+                if field_name in ("is_under_scrutiny", "is_application_enabled"):
+                    # Keep whichever state reflects the latest status / opened applications.
+                    if existing.get("notified_at") and field_name == "is_under_scrutiny":
+                        existing[field_name] = False
+                    elif field_name not in existing or local_state.last_updated >= remote_state.last_updated:
+                        existing[field_name] = value
+                elif value and not existing.get(field_name):
                     existing[field_name] = value
 
     # Keep pending notifications that have not yet been marked notified in merged state.

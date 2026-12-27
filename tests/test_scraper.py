@@ -257,3 +257,53 @@ def test_scraper_raises_after_exhausting_retries():
         pytest.raises(ScraperError, match="All 2 scrape attempts failed"),
     ):
         scraper.scrape()
+
+
+def test_parse_scrutiny_and_application_enabled_from_api_and_html():
+    payload = {
+        "data": [
+            {
+                "id": 100,
+                "title": "Open Role",
+                "slug": "100-open-role",
+                "type": "Free",
+                "work_mode": "Remote",
+                "company": {
+                    "name": "OpenCo",
+                    "is_under_scrutiny": False,
+                    "is_application_enabled": True,
+                },
+            },
+            {
+                "id": 101,
+                "title": "Scrutiny Role",
+                "slug": "101-scrutiny-role",
+                "type": "Free",
+                "work_mode": "Remote",
+                "company": {
+                    "name": "ScrutinyCo",
+                    "is_under_scrutiny": True,
+                    "is_application_enabled": True,
+                },
+            },
+        ]
+    }
+    api_items, _ = parse_internships_from_api_payload(payload)
+    assert api_items[0].is_open_for_application is True
+    assert api_items[1].is_under_scrutiny is True
+    assert api_items[1].is_open_for_application is False
+
+    html = """<!DOCTYPE html><html><body><main><div class="layout-grid-1-3">
+      <article>
+        <header><span>Free</span><a href="/internships/100-open"><h3>Open</h3></a></header>
+        <section><footer><span>Apply by 2026-12-31</span><button>Apply Now</button></footer></section>
+      </article>
+      <article>
+        <header><span>Free</span><a href="/internships/101-scrutiny"><h3>Scrutiny</h3></a></header>
+        <section><footer><span>Apply by 2026-12-31</span><button disabled>Under Scrutiny</button></footer></section>
+      </article>
+    </div></main></body></html>"""
+    dom_items = parse_internships_from_html(html)
+    assert dom_items[0].is_open_for_application is True
+    assert dom_items[1].is_under_scrutiny is True
+    assert dom_items[1].is_open_for_application is False

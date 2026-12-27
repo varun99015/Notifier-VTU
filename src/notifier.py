@@ -38,6 +38,7 @@ def build_email_bodies(internships: list[Internship]) -> tuple[str, str]:
         "",
     ]
     for idx, item in enumerate(internships, start=1):
+        status_line = f"   Status: {item.alert_reason}" if item.alert_reason else ""
         text_lines.extend(
             [
                 f"{idx}. {item.title}",
@@ -46,6 +47,7 @@ def build_email_bodies(internships: list[Internship]) -> tuple[str, str]:
                 f"   Deadline: {item.deadline}",
                 f"   Type: {item.internship_type}",
                 f"   Work Mode: {item.work_mode}",
+                *([status_line] if status_line else []),
                 f"   Apply Link: {item.canonical_url or item.url}",
             ]
         )
@@ -62,6 +64,15 @@ def build_email_bodies(internships: list[Internship]) -> tuple[str, str]:
         internship_type = html.escape(item.internship_type or "Free")
         work_mode = html.escape(item.work_mode or "Remote")
         apply_url = html.escape(item.canonical_url or item.url, quote=True)
+        reason_badge_html = ""
+        if item.alert_reason:
+            reason_bg = "#fef3c7" if "Scrutiny" in item.alert_reason else "#e0e7ff"
+            reason_fg = "#92400e" if "Scrutiny" in item.alert_reason else "#3730a3"
+            reason_badge_html = (
+                f'<span style="display: inline-block; background-color: {reason_bg}; color: {reason_fg}; '
+                f'font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-left: 6px;">'
+                f"{html.escape(item.alert_reason)}</span>"
+            )
         description_html = ""
         if item.description:
             description_html = (
@@ -76,6 +87,7 @@ def build_email_bodies(internships: list[Internship]) -> tuple[str, str]:
               <div style="margin-bottom: 8px;">
                 <span style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-right: 6px;">{internship_type}</span>
                 <span style="display: inline-block; background-color: #ecfdf5; color: #047857; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;">{work_mode}</span>
+                {reason_badge_html}
               </div>
               <h2 style="margin: 6px 0 4px 0; font-size: 18px; color: #111827;">{title}</h2>
               <p style="margin: 0 0 12px 0; font-size: 14px; color: #4b5563;"><strong>Company:</strong> {company}</p>

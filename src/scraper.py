@@ -119,8 +119,15 @@ def parse_internships_from_api_payload(
         company_obj = item.get("company")
         if isinstance(company_obj, dict):
             company = _clean_text(company_obj.get("name"))
+            comp_scrutiny = bool(company_obj.get("is_under_scrutiny", False))
+            comp_enabled = bool(company_obj.get("is_application_enabled", True))
         else:
             company = _clean_text(company_obj)
+            comp_scrutiny = False
+            comp_enabled = True
+
+        is_under_scrutiny = bool(item.get("is_under_scrutiny", comp_scrutiny))
+        is_application_enabled = bool(item.get("is_application_enabled", comp_enabled))
 
         internships.append(
             Internship(
@@ -134,6 +141,8 @@ def parse_internships_from_api_payload(
                 internship_type=_clean_text(item.get("type")) or "Unknown",
                 work_mode=_clean_text(item.get("work_mode")) or "Unknown",
                 description=_clean_text(item.get("description")),
+                is_under_scrutiny=is_under_scrutiny,
+                is_application_enabled=is_application_enabled,
             )
         )
 
@@ -200,12 +209,21 @@ def _parse_card_element(card: Tag, base_url: str) -> Internship | None:
     duration = _extract_labeled_value(card, "Duration:")
 
     deadline = ""
+    is_under_scrutiny = False
+    is_application_enabled = True
     footer = card.find("footer")
     if footer:
         deadline_span = footer.find("span")
         if deadline_span:
             deadline = _clean_text(deadline_span.get_text(" ", strip=True))
             deadline = re.sub(r"^Apply by\s+", "", deadline, flags=re.IGNORECASE).strip()
+        action_button = footer.find("button")
+        if action_button:
+            btn_text = _clean_text(action_button.get_text(" ", strip=True)).lower()
+            if "scrutiny" in btn_text:
+                is_under_scrutiny = True
+            elif action_button.has_attr("disabled") and "apply" not in btn_text:
+                is_application_enabled = False
 
     description = ""
     desc_tag = card.find("p", class_=re.compile(r"leading-relaxed|line-clamp-3"))
@@ -227,6 +245,8 @@ def _parse_card_element(card: Tag, base_url: str) -> Internship | None:
         internship_type=internship_type or "Unknown",
         work_mode=work_mode or "Unknown",
         description=description,
+        is_under_scrutiny=is_under_scrutiny,
+        is_application_enabled=is_application_enabled,
     )
 
 

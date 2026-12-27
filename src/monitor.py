@@ -88,31 +88,85 @@ class InternshipMonitor:
                 pending_count=len(state.pending_notifications),
             )
 
-        new_internships = [item for item in deduped_listings if not state.is_seen(item)]
-        if new_internships:
-            logger.info("Detected %d new internship(s).", len(new_internships))
-            for item in new_internships:
-                state.record_internship(item, seen_at=now, notified_at=None, baseline=False)
-            state.enqueue_pending(new_internships)
+        alertable_internships: list[Internship] = []
+        state_changed = False
+
+        for item in deduped_listings:
+            existing_key, existing_record = state.find_seen_record(item)
+            if existing_record is None:
+                if item.is_open_for_application:
+                    item.alert_reason = "New Listing"
+                    state.record_internship(item, seen_at=now, notified_at=None, baseline=False)
+                    alertable_internships.append(item)
+                else:
+                    logger.info(
+                        "Saving Under Scrutiny/disabled listing quietly until applications open: %s",
+                        item.title,
+                    )
+                    state.record_internship(item, seen_at=now, notified_at=None, baseline=False)
+                state_changed = True
+                continue
+
+            if "is_under_scrutiny" not in existing_record:
+                # Legacy record from before scrutiny tracking: backfill silently without alerting.
+                existing_record["is_under_scrutiny"] = item.is_under_scrutiny
+                existing_record["is_application_enabled"] = item.is_application_enabled
+                state_changed = True
+                continue
+
+            was_open = bool(existing_record.get("is_application_enabled", True)) and not bool(
+                existing_record.get("is_under_scrutiny", False)
+            )
+            if not was_open and item.is_open_for_application:
+                logger.info(
+                    "Previously Under Scrutiny listing is now open for Apply Now: %s",
+                    item.title,
+                )
+                item.alert_reason = "Applications Opened (Was Under Scrutiny)"
+                state.record_internship(
+                    item,
+                    seen_at=now,
+                    notified_at=None,
+                    baseline=False,
+                    storage_key=existing_key,
+                )
+                alertable_internships.append(item)
+                state_changed = True
+            elif (
+                bool(existing_record.get("is_under_scrutiny", False)) != item.is_under_scrutiny
+                or bool(existing_record.get("is_application_enabled", True)) != item.is_application_enabled
+            ):
+                state.record_internship(
+                    item,
+                    seen_at=now,
+                    notified_at=existing_record.get("notified_at"),
+                    baseline=bool(existing_record.get("baseline", False)),
+                    storage_key=existing_key,
+                )
+                state_changed = True
+
+        if alertable_internships:
+            logger.info("Detected %d alertable internship(s).", len(alertable_internships))
+            state.enqueue_pending(alertable_internships)
             # Persist newly detected items immediately so email failures never lose them.
             state.last_scan_status = "pending_notification"
             self.storage.save(state)
         else:
-            logger.info("No new internships found among %d listings.", len(deduped_listings))
+            logger.info("No new Apply Now internships found among %d listings.", len(deduped_listings))
 
         if not state.pending_notifications:
             prev_status = state.last_scan_status
             state.last_scan_status = "success"
-            if new_internships or prev_status != "success":
+            if state_changed or prev_status != "success":
                 self.storage.save(state)
             return MonitorResult(
                 success=True,
                 is_first_run=False,
                 scraped_count=len(deduped_listings),
-                new_count=len(new_internships),
+                new_count=len(alertable_internships),
                 notified_count=0,
                 pending_count=0,
-                new_internships=new_internships,
+                new_internships=alertable_internships,
             )
 
         remaining_pending, notified_count, email_error = self._deliver_pending(state)
@@ -121,10 +175,10 @@ class InternshipMonitor:
                 success=False,
                 is_first_run=False,
                 scraped_count=len(deduped_listings),
-                new_count=len(new_internships),
+                new_count=len(alertable_internships),
                 notified_count=0,
                 pending_count=remaining_pending,
-                new_internships=new_internships,
+                new_internships=alertable_internships,
                 error_message=email_error,
             )
 
@@ -132,10 +186,10 @@ class InternshipMonitor:
             success=True,
             is_first_run=False,
             scraped_count=len(deduped_listings),
-            new_count=len(new_internships),
+            new_count=len(alertable_internships),
             notified_count=notified_count,
             pending_count=remaining_pending,
-            new_internships=new_internships,
+            new_internships=alertable_internships,
         )
 
     def _deliver_pending(self, state: BotState) -> tuple[int, int, str]:

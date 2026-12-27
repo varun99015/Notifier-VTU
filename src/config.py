@@ -46,6 +46,14 @@ class Internship:
     work_mode: str
     description: str = ""
     slug: str = ""
+    is_under_scrutiny: bool = False
+    is_application_enabled: bool = True
+    alert_reason: str = ""
+
+    @property
+    def is_open_for_application(self) -> bool:
+        """Return True when applications are open (Apply Now, not Under Scrutiny)."""
+        return bool(self.is_application_enabled) and not bool(self.is_under_scrutiny)
 
     @property
     def canonical_url(self) -> str:
@@ -66,6 +74,8 @@ class Internship:
         """Serialize internship fields to a JSON-safe dictionary."""
         data = asdict(self)
         data["url"] = self.canonical_url or self.url
+        if not data.get("alert_reason"):
+            data.pop("alert_reason", None)
         return data
 
     @classmethod
@@ -82,6 +92,9 @@ class Internship:
             work_mode=str(data.get("work_mode", "")).strip(),
             description=str(data.get("description", "")).strip(),
             slug=str(data.get("slug", "")).strip(),
+            is_under_scrutiny=bool(data.get("is_under_scrutiny", False)),
+            is_application_enabled=bool(data.get("is_application_enabled", True)),
+            alert_reason=str(data.get("alert_reason", "")).strip(),
         )
 
 
