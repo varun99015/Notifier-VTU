@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 
 DEFAULT_BASE_URL = "https://vtu.internyet.in"
 DEFAULT_TARGET_URL = (
-    "https://vtu.internyet.in/internships?internshipType=Free&internshipMode=Remote"
+    "https://vtu.internyet.in/internships?internshipType=Free&internshipMode=Hybrid"
 )
 DEFAULT_STATE_FILE = "data/internships.json"
 
